@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Keep carrier API tokens stored in DataStore strictly local to this device. -->
+    <exclude
+        domain="file"
+        path="datastore" />
+</full-backup-content>

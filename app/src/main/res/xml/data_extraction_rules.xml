@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Exclude DataStore settings (which may contain personal carrier API keys) from cloud backup. -->
+        <exclude
+            domain="file"
+            path="datastore" />
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="database"
+            path="." />
+        <include
+            domain="file"
+            path="datastore" />
+    </device-transfer>
+</data-extraction-rules>

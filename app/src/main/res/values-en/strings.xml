@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity -->
+    <string name="app_name">Posylka</string>
+    <string name="app_tagline">Calm parcel tracking across Ukraine</string>
+
+    <!-- Navigation -->
+    <string name="nav_active">Active</string>
+    <string name="nav_archive">Archive</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Carriers -->
+    <string name="carrier_np">Nova Poshta</string>
+    <string name="carrier_up">Ukrposhta</string>
+    <string name="carrier_meest">Meest</string>
+    <string name="carrier_unknown">Other carrier</string>
+    <string name="carrier_auto">Auto-detect</string>
+
+    <string name="carrier_short_np">NP</string>
+    <string name="carrier_short_up">UP</string>
+    <string name="carrier_short_meest">Meest</string>
+    <string name="carrier_short_unknown">ID</string>
+
+    <!-- Delivery stages -->
+    <string name="stage_created">Created</string>
+    <string name="stage_in_transit">In transit</string>
+    <string name="stage_arrived_branch">Ready for pickup</string>
+    <string name="stage_out_for_delivery">Out for delivery</string>
+    <string name="stage_delivered">Delivered</string>
+    <string name="stage_problem">Needs attention</string>
+    <string name="stage_unknown">Awaiting update</string>
+
+    <!-- Home / Archive lists -->
+    <string name="parcels_empty_title">No parcels yet</string>
+    <string name="parcels_empty_subtitle">Add a Nova Poshta, Ukrposhta, or Meest tracking number, or try demo parcels.</string>
+    <string name="archive_empty_title">Archive is empty</string>
+    <string name="archive_empty_subtitle">Delivered and archived shipments will appear here.</string>
+    <string name="parcels_count_label">Parcels: %1$d</string>
+    <string name="parcels_demo_badge">Demo</string>
+    <string name="parcels_clipboard_banner">Tracking code in clipboard: %1$s</string>
+    <string name="parcels_clipboard_add">Add</string>
+
+    <!-- Add / Edit parcel -->
+    <string name="parcel_add_title">New parcel</string>
+    <string name="parcel_edit_title">Edit parcel</string>
+    <string name="parcel_field_tracking">Tracking number</string>
+    <string name="parcel_field_tracking_hint">e.g. 20450987654321</string>
+    <string name="parcel_field_title">Title (optional)</string>
+    <string name="parcel_field_title_hint">e.g. Books or Coffee maker</string>
+    <string name="parcel_field_phone">Recipient phone (optional)</string>
+    <string name="parcel_field_phone_hint">380XXXXXXXXX — for full Nova Poshta details</string>
+    <string name="parcel_field_carrier">Carrier</string>
+    <string name="parcel_detected_carrier">Detected: %1$s</string>
+    <string name="parcel_duplicate_warning">This tracking number is already in your list</string>
+
+    <!-- Parcel details -->
+    <string name="detail_title">Parcel details</string>
+    <string name="detail_route">Route</string>
+    <string name="detail_branch">Branch / locker</string>
+    <string name="detail_scheduled_date">Estimated date</string>
+    <string name="detail_weight">Weight</string>
+    <string name="detail_weight_value">%1$s kg</string>
+    <string name="detail_delivery_cost">Delivery cost</string>
+    <string name="detail_cod">Cash on delivery</string>
+    <string name="detail_currency_uah">%1$s UAH</string>
+    <string name="detail_timeline_title">Tracking history</string>
+    <string name="detail_timeline_empty">No tracking events yet</string>
+    <string name="detail_last_updated">Updated: %1$s</string>
+    <string name="detail_never_updated">Not updated yet</string>
+
+    <!-- Actions -->
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_refresh_all">Refresh all</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_unarchive">Move to active</string>
+    <string name="action_copy_tracking">Copy tracking number</string>
+    <string name="action_copied">Tracking number copied</string>
+    <string name="action_open_carrier_web">Open on carrier website</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_load_demo">Load demo parcels</string>
+    <string name="action_clear_demo">Remove demo parcels</string>
+    <string name="action_back">Back</string>
+
+    <!-- Errors & notes -->
+    <string name="error_token_required">Add a carrier API token in Settings or open the official tracking page.</string>
+    <string name="error_unknown_carrier">Could not detect the carrier. Please choose one manually.</string>
+    <string name="error_network">Could not refresh status. Check your internet connection.</string>
+    <string name="error_tracking_empty">Enter a tracking number</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_night">Night</string>
+    <string name="settings_dynamic_colors_title">Material You dynamic colors</string>
+    <string name="settings_dynamic_colors_subtitle">Match palette to wallpaper colors (Android 12+)</string>
+    <string name="settings_language_title">App language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_uk">Українська</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ru">Русский</string>
+
+    <string name="settings_sync_section">Sync &amp; notifications</string>
+    <string name="settings_notifications_title">Status change notifications</string>
+    <string name="settings_notifications_subtitle">Notify when a parcel arrives or changes status</string>
+    <string name="settings_sync_interval_title">Background refresh interval</string>
+    <string name="settings_sync_interval_minutes">%1$d min</string>
+    <string name="settings_sync_interval_hours">%1$d hr</string>
+
+    <string name="settings_tokens_section">Carrier API keys</string>
+    <string name="settings_tokens_hint">Nova Poshta works without a key. Ukrposhta and Meest tokens stay strictly local on your device.</string>
+    <string name="settings_token_np">Nova Poshta API key (optional)</string>
+    <string name="settings_token_up">Ukrposhta Bearer token</string>
+    <string name="settings_token_meest">Meest OpenAPI token</string>
+
+    <string name="settings_demo_section">Demo data</string>
+    <string name="settings_about_section">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Private, lightweight parcel tracker with zero ads or analytics.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_updates_name">Parcel updates</string>
+    <string name="notif_channel_updates_desc">Alerts when parcel delivery status changes</string>
+    <string name="notif_status_changed_title">%1$s · %2$s</string>
+    <string name="notif_arrived_title">Ready for pickup: %1$s</string>
+    <string name="notif_delivered_title">Delivered: %1$s</string>
+    <string name="notif_problem_title">Needs attention: %1$s</string>
+
+    <!-- Home-screen widgets -->
+    <string name="widget_small_name">Posylka · Compact</string>
+    <string name="widget_small_desc">Active parcel count and top parcel status</string>
+    <string name="widget_medium_name">Posylka · List</string>
+    <string name="widget_medium_desc">Up to three active parcels with carrier and status</string>
+    <string name="widget_active_count">Active: %1$d</string>
+    <string name="widget_empty_title">No active parcels</string>
+    <string name="widget_empty_hint">Tap to add a tracking number</string>
+    <string name="widget_more_count">+%1$d more</string>
+
+    <!-- App navigation & shell -->
+    <string name="posylka_nav_parcels">Parcels</string>
+    <string name="posylka_nav_settings">Settings</string>
+    <string name="posylka_cd_back">Back</string>
+    <string name="posylka_cd_more_options">More options</string>
+    <string name="posylka_share_parcel_text">%1$s (%2$s)\nTracking number: %3$s\nStatus: %4$s\n%5$s</string>
+    <string name="posylka_share_chooser_title">Share parcel</string>
+    <string name="posylka_snackbar_open_url_error">Could not open link</string>
+    <string name="posylka_detail_not_found">Parcel not found</string>
+
+    <!-- Actions -->
+    <string name="posylka_action_archive">Archive</string>
+    <string name="posylka_action_unarchive">Unarchive</string>
+    <string name="posylka_action_cancel">Cancel</string>
+    <string name="posylka_action_clear">Clear</string>
+    <string name="posylka_action_close">Close</string>
+    <string name="posylka_action_copy">Copy</string>
+    <string name="posylka_action_delete">Delete</string>
+    <string name="posylka_action_paste">Paste</string>
+    <string name="posylka_action_refresh">Refresh</string>
+    <string name="posylka_action_save">Save</string>
+    <string name="posylka_action_share">Share</string>
+
+    <!-- Carriers & badges -->
+    <string name="posylka_carrier_nova_poshta">Nova Poshta</string>
+    <string name="posylka_carrier_ukrposhta">Ukrposhta</string>
+    <string name="posylka_carrier_meest">Meest</string>
+    <string name="posylka_carrier_unknown">Carrier</string>
+    <string name="posylka_badge_demo">Demo</string>
+    <string name="posylka_badge_archived">Archived</string>
+    <string name="posylka_cod_badge">COD %1$s UAH</string>
+
+    <!-- Parcels list -->
+    <string name="posylka_tab_active">Active</string>
+    <string name="posylka_tab_delivered">Delivered</string>
+    <string name="posylka_tab_archived">Archive</string>
+    <string name="posylka_search_placeholder">Search by name, code, or city…</string>
+    <string name="posylka_search_clear">Clear search</string>
+    <string name="posylka_add_parcel">Add parcel</string>
+    <string name="posylka_load_demo">Load demo parcels</string>
+    <string name="posylka_card_more">Parcel actions</string>
+    <string name="posylka_clipboard_banner_title">Tracking code in clipboard</string>
+    <string name="posylka_clipboard_detected">Found in clipboard: %1$s</string>
+    <string name="posylka_clipboard_add">Add</string>
+    <string name="posylka_clipboard_dismiss">Dismiss suggestion</string>
+    <string name="posylka_status_pending">Waiting for status update…</string>
+    <string name="posylka_error_token_required">Add an API token in Settings or open the carrier website</string>
+    <string name="posylka_error_unknown_carrier">Carrier could not be auto-detected</string>
+    <string name="posylka_stage_created">Created</string>
+    <string name="posylka_stage_transit">In transit</string>
+    <string name="posylka_stage_branch">At branch</string>
+    <string name="posylka_stage_delivered">Delivered</string>
+    <string name="posylka_stage_in_transit">In transit</string>
+    <string name="posylka_stage_arrived_branch">Arrived at branch</string>
+    <string name="posylka_stage_out_for_delivery">Out for delivery</string>
+    <string name="posylka_stage_problem">Needs attention</string>
+    <string name="posylka_stage_unknown">Awaiting update</string>
+    <string name="posylka_delete_title">Delete parcel?</string>
+    <string name="posylka_delete_message">“%1$s” will be permanently removed from your list.</string>
+    <string name="posylka_empty_title">No parcels yet</string>
+    <string name="posylka_empty_body">Add a Nova Poshta, Ukrposhta, or Meest tracking number, or explore with demo parcels.</string>
+    <string name="posylka_empty_active_title">No active parcels</string>
+    <string name="posylka_empty_active_body">Shipments currently on the way or waiting for pickup will appear here.</string>
+    <string name="posylka_empty_delivered_title">No delivered parcels</string>
+    <string name="posylka_empty_delivered_body">Delivered parcels will appear here automatically.</string>
+    <string name="posylka_empty_archived_title">Archive is empty</string>
+    <string name="posylka_empty_archived_body">Archive finished shipments to keep your main list tidy.</string>
+    <string name="posylka_empty_search_title">Nothing found</string>
+    <string name="posylka_empty_search_body">Try a different query or clear the search filter.</string>
+
+    <!-- Add parcel sheet -->
+    <string name="posylka_add_sheet_title">New parcel</string>
+    <string name="posylka_add_sheet_subtitle">Paste a tracking number — the carrier is detected automatically</string>
+    <string name="posylka_field_tracking_label">Tracking number</string>
+    <string name="posylka_field_tracking_placeholder">20450987654321</string>
+    <string name="posylka_add_error_empty_track">Enter or paste a tracking number</string>
+    <string name="posylka_add_error_short_track">Tracking number is too short (min. 6 characters)</string>
+    <string name="posylka_add_error_select_carrier">Please select a carrier manually</string>
+    <string name="posylka_carrier_autodetected">Detected: %1$s</string>
+    <string name="posylka_carrier_select_hint">Unrecognized format — choose a carrier below</string>
+    <string name="posylka_field_carrier_label">Carrier</string>
+    <string name="posylka_carrier_badge_auto">Auto</string>
+    <string name="posylka_carrier_badge_manual">Manual</string>
+    <string name="posylka_field_title_label">Parcel name (optional)</string>
+    <string name="posylka_field_title_placeholder">e.g. Books, coffee maker, film…</string>
+    <string name="posylka_field_phone_label">Recipient phone (optional)</string>
+    <string name="posylka_field_phone_placeholder">+380 67 123 45 67</string>
+    <string name="posylka_field_phone_hint">Unlocks full Nova Poshta branch and payment details</string>
+    <string name="posylka_add_action_save">Track parcel</string>
+
+    <!-- Parcel detail -->
+    <string name="posylka_detail_delete_title">Delete parcel?</string>
+    <string name="posylka_detail_delete_body">“%1$s” and its tracking history will be permanently deleted.</string>
+    <string name="posylka_detail_tracking_label">Tracking number</string>
+    <string name="posylka_detail_scheduled_date">Estimated delivery: %1$s</string>
+    <string name="posylka_detail_last_updated">Updated: %1$s</string>
+    <string name="posylka_detail_never_updated">Not updated yet</string>
+    <string name="posylka_detail_progress_created">Created</string>
+    <string name="posylka_detail_progress_transit">In transit</string>
+    <string name="posylka_detail_progress_branch">At branch</string>
+    <string name="posylka_detail_progress_delivered">Delivered</string>
+    <string name="posylka_detail_token_note_title">API token required</string>
+    <string name="posylka_detail_token_note_body">Add a personal %1$s API token in Settings for automatic updates, or open the official tracking page below.</string>
+    <string name="posylka_detail_unknown_carrier_note">Tracking format was not recognized. You can still check it on the carrier website.</string>
+    <string name="posylka_detail_error_title">Refresh failed</string>
+    <string name="posylka_detail_retry">Retry</string>
+    <string name="posylka_detail_open_official_web">Open on carrier website</string>
+    <string name="posylka_detail_route_title">Route &amp; delivery</string>
+    <string name="posylka_detail_route_from">From</string>
+    <string name="posylka_detail_route_to">To</string>
+    <string name="posylka_detail_branch_label">Branch / locker</string>
+    <string name="posylka_detail_phone_label">Recipient phone</string>
+    <string name="posylka_detail_weight_label">Weight</string>
+    <string name="posylka_detail_weight_value">%1$s kg</string>
+    <string name="posylka_detail_cost_label">Delivery</string>
+    <string name="posylka_detail_cost_value">%1$s UAH</string>
+    <string name="posylka_detail_cod_label">Cash on delivery</string>
+    <string name="posylka_detail_cod_value">%1$s UAH</string>
+    <string name="posylka_detail_timeline_title">Tracking history</string>
+    <string name="posylka_detail_timeline_empty">No tracking events yet. Tap Refresh or open the official carrier page.</string>
+
+    <!-- Settings screen -->
+    <string name="posylka_settings_title">Settings</string>
+    <string name="posylka_settings_section_appearance">Appearance &amp; language</string>
+    <string name="posylka_settings_theme_label">Theme</string>
+    <string name="posylka_settings_theme_system">System</string>
+    <string name="posylka_settings_theme_light">Light</string>
+    <string name="posylka_settings_theme_night">Night</string>
+    <string name="posylka_settings_dynamic_colors_title">Material You dynamic colors</string>
+    <string name="posylka_settings_dynamic_colors_subtitle">Adapt palette to wallpaper colors</string>
+    <string name="posylka_settings_language_label">App language</string>
+    <string name="posylka_settings_lang_uk">Українська</string>
+    <string name="posylka_settings_lang_en">English</string>
+    <string name="posylka_settings_lang_ru">Русский</string>
+    <string name="posylka_settings_section_sync">Notifications &amp; sync</string>
+    <string name="posylka_settings_notifications_title">Status-change notifications</string>
+    <string name="posylka_settings_notifications_subtitle">Alert when a parcel arrives or changes status</string>
+    <string name="posylka_settings_notif_permission_granted">Notification permission granted</string>
+    <string name="posylka_settings_notif_permission_needed">Grant notification permission to receive background parcel alerts.</string>
+    <string name="posylka_settings_notif_permission_grant">Allow</string>
+    <string name="posylka_settings_notif_open_system">System</string>
+    <string name="posylka_settings_interval_label">Background sync interval</string>
+    <string name="posylka_settings_interval_30m">30 min</string>
+    <string name="posylka_settings_interval_1h">1 hr</string>
+    <string name="posylka_settings_interval_2h">2 hr</string>
+    <string name="posylka_settings_interval_4h">4 hr</string>
+    <string name="posylka_settings_section_api_keys">Carrier API keys</string>
+    <string name="posylka_settings_api_keys_info">Nova Poshta works without a key. Personal Ukrposhta and Meest tokens are optional and stay strictly local on your device.</string>
+    <string name="posylka_settings_np_key_label">Nova Poshta (optional)</string>
+    <string name="posylka_settings_np_key_hint">Personal API key from dashboard</string>
+    <string name="posylka_settings_up_token_label">Ukrposhta</string>
+    <string name="posylka_settings_up_token_hint">Status Tracking API Bearer token</string>
+    <string name="posylka_settings_meest_token_label">Meest</string>
+    <string name="posylka_settings_meest_token_hint">Meest OpenAPI v3 token</string>
+    <string name="posylka_settings_key_saved_badge">Saved</string>
+    <string name="posylka_settings_key_toggle_visibility">Show or hide key</string>
+    <string name="posylka_settings_section_about">About</string>
+    <string name="posylka_settings_about_version">Posylka v%1$s</string>
+    <string name="posylka_settings_about_tagline">Calm, private parcel tracker for Ukraine with zero ads or analytics.</string>
+    <string name="posylka_settings_about_site_title">Author website</string>
+    <string name="posylka_settings_about_github_title">Source code on GitHub</string>
+
+    <!-- Notifications -->
+    <string name="posylka_notif_channel_name">Parcel updates</string>
+    <string name="posylka_notif_channel_desc">Notifications when a parcel changes status or arrives for pickup</string>
+    <string name="posylka_notif_status_title">📦 %1$s — %2$s</string>
+    <string name="posylka_notif_body_fallback">Status updated for shipment %1$s</string>
+    <string name="posylka_notif_stage_created">Created</string>
+    <string name="posylka_notif_stage_in_transit">In transit</string>
+    <string name="posylka_notif_stage_arrived_branch">Arrived at branch</string>
+    <string name="posylka_notif_stage_out_for_delivery">Out for delivery</string>
+    <string name="posylka_notif_stage_delivered">Delivered</string>
+    <string name="posylka_notif_stage_problem">Needs attention</string>
+    <string name="posylka_notif_stage_updated">Status updated</string>
+</resources>

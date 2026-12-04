@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App identity -->
+    <string name="app_name">Посылка</string>
+    <string name="app_tagline">Спокойное отслеживание посылок по Украине</string>
+
+    <!-- Navigation -->
+    <string name="nav_active">Активные</string>
+    <string name="nav_archive">Архив</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Carriers -->
+    <string name="carrier_np">Новая почта</string>
+    <string name="carrier_up">Укрпочта</string>
+    <string name="carrier_meest">Meest</string>
+    <string name="carrier_unknown">Другой перевозчик</string>
+    <string name="carrier_auto">Автоопределение</string>
+
+    <string name="carrier_short_np">НП</string>
+    <string name="carrier_short_up">УП</string>
+    <string name="carrier_short_meest">Meest</string>
+    <string name="carrier_short_unknown">ТТН</string>
+
+    <!-- Delivery stages -->
+    <string name="stage_created">Создано</string>
+    <string name="stage_in_transit">В пути</string>
+    <string name="stage_arrived_branch">В отделении</string>
+    <string name="stage_out_for_delivery">У курьера</string>
+    <string name="stage_delivered">Получено</string>
+    <string name="stage_problem">Требует внимания</string>
+    <string name="stage_unknown">Ожидает обновления</string>
+
+    <!-- Home / Archive lists -->
+    <string name="parcels_empty_title">Пока нет посылок</string>
+    <string name="parcels_empty_subtitle">Добавьте трек-номер Новой почты, Укрпочты или Meest либо попробуйте демо-посылки.</string>
+    <string name="archive_empty_title">Архив пуст</string>
+    <string name="archive_empty_subtitle">Полученные и архивные отправления появятся здесь.</string>
+    <string name="parcels_count_label">Посылок: %1$d</string>
+    <string name="parcels_demo_badge">Демо</string>
+    <string name="parcels_clipboard_banner">Найден трек-номер в буфере: %1$s</string>
+    <string name="parcels_clipboard_add">Добавить</string>
+
+    <!-- Add / Edit parcel -->
+    <string name="parcel_add_title">Новая посылка</string>
+    <string name="parcel_edit_title">Редактировать посылку</string>
+    <string name="parcel_field_tracking">Трек-номер / ТТН</string>
+    <string name="parcel_field_tracking_hint">Например, 20450987654321</string>
+    <string name="parcel_field_title">Название (необязательно)</string>
+    <string name="parcel_field_title_hint">Например, Книги или Кофеварка</string>
+    <string name="parcel_field_phone">Телефон получателя (необязательно)</string>
+    <string name="parcel_field_phone_hint">380XXXXXXXXX — для деталей Новой почты</string>
+    <string name="parcel_field_carrier">Перевозчик</string>
+    <string name="parcel_detected_carrier">Определён: %1$s</string>
+    <string name="parcel_duplicate_warning">Этот трек-номер уже есть в вашем списке</string>
+
+    <!-- Parcel details -->
+    <string name="detail_title">Детали посылки</string>
+    <string name="detail_route">Маршрут</string>
+    <string name="detail_branch">Отделение / почтомат</string>
+    <string name="detail_scheduled_date">Ориентировочная дата</string>
+    <string name="detail_weight">Вес</string>
+    <string name="detail_weight_value">%1$s кг</string>
+    <string name="detail_delivery_cost">Стоимость доставки</string>
+    <string name="detail_cod">Наложенный платёж</string>
+    <string name="detail_currency_uah">%1$s грн</string>
+    <string name="detail_timeline_title">История перемещений</string>
+    <string name="detail_timeline_empty">Событий отслеживания пока нет</string>
+    <string name="detail_last_updated">Обновлено: %1$s</string>
+    <string name="detail_never_updated">Ещё не обновлялось</string>
+
+    <!-- Actions -->
+    <string name="action_add">Добавить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_refresh">Обновить</string>
+    <string name="action_refresh_all">Обновить все</string>
+    <string name="action_archive">В архив</string>
+    <string name="action_unarchive">Вернуть в активные</string>
+    <string name="action_copy_tracking">Скопировать трек-номер</string>
+    <string name="action_copied">Трек-номер скопирован</string>
+    <string name="action_open_carrier_web">Открыть на сайте перевозчика</string>
+    <string name="action_paste">Вставить</string>
+    <string name="action_load_demo">Добавить демо-посылки</string>
+    <string name="action_clear_demo">Убрать демо-посылки</string>
+    <string name="action_back">Назад</string>
+
+    <!-- Errors & notes -->
+    <string name="error_token_required">Нужен API-токен перевозчика в Настройках или откройте официальный сайт.</string>
+    <string name="error_unknown_carrier">Не удалось определить перевозчика. Выберите его вручную.</string>
+    <string name="error_network">Не удалось обновить статус. Проверьте подключение к интернету.</string>
+    <string name="error_tracking_empty">Введите трек-номер</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_section">Оформление</string>
+    <string name="settings_theme_title">Тема оформления</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_night">Ночная</string>
+    <string name="settings_dynamic_colors_title">Динамические цвета Material You</string>
+    <string name="settings_dynamic_colors_subtitle">Подстраивать палитру под обои (Android 12+)</string>
+    <string name="settings_language_title">Язык интерфейса</string>
+    <string name="lang_system">Системный</string>
+    <string name="lang_uk">Українська</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ru">Русский</string>
+
+    <string name="settings_sync_section">Обновление и уведомления</string>
+    <string name="settings_notifications_title">Уведомления о смене статуса</string>
+    <string name="settings_notifications_subtitle">Сообщать, когда посылка прибыла или сменила статус</string>
+    <string name="settings_sync_interval_title">Интервал фонового обновления</string>
+    <string name="settings_sync_interval_minutes">%1$d мин</string>
+    <string name="settings_sync_interval_hours">%1$d ч</string>
+
+    <string name="settings_tokens_section">Ключи API перевозчиков</string>
+    <string name="settings_tokens_hint">Новая почта работает без ключа. Токены Укрпочты и Meest хранятся только локально на устройстве.</string>
+    <string name="settings_token_np">API-ключ Новой почты (необязательно)</string>
+    <string name="settings_token_up">Bearer-токен Укрпочты</string>
+    <string name="settings_token_meest">Токен Meest OpenAPI</string>
+
+    <string name="settings_demo_section">Демо-данные</string>
+    <string name="settings_about_section">О приложении</string>
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_description">Приватный лёгкий трекер посылок без рекламы и аналитики.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_updates_name">Обновления посылок</string>
+    <string name="notif_channel_updates_desc">Уведомления об изменении статуса доставки</string>
+    <string name="notif_status_changed_title">%1$s · %2$s</string>
+    <string name="notif_arrived_title">Прибыло в отделение: %1$s</string>
+    <string name="notif_delivered_title">Получено: %1$s</string>
+    <string name="notif_problem_title">Требует внимания: %1$s</string>
+
+    <!-- Home-screen widgets -->
+    <string name="widget_small_name">Посылка · Компактный</string>
+    <string name="widget_small_desc">Количество активных посылок и статус ближайшей</string>
+    <string name="widget_medium_name">Посылка · Список</string>
+    <string name="widget_medium_desc">До трёх активных посылок с перевозчиком и статусом</string>
+    <string name="widget_active_count">Активных: %1$d</string>
+    <string name="widget_empty_title">Нет активных посылок</string>
+    <string name="widget_empty_hint">Нажмите, чтобы добавить трек-номер</string>
+    <string name="widget_more_count">Ещё +%1$d</string>
+
+    <!-- App navigation & shell -->
+    <string name="posylka_nav_parcels">Посылки</string>
+    <string name="posylka_nav_settings">Настройки</string>
+    <string name="posylka_cd_back">Назад</string>
+    <string name="posylka_cd_more_options">Ещё</string>
+    <string name="posylka_share_parcel_text">%1$s (%2$s)\nТрек-номер: %3$s\nСтатус: %4$s\n%5$s</string>
+    <string name="posylka_share_chooser_title">Поделиться посылкой</string>
+    <string name="posylka_snackbar_open_url_error">Не удалось открыть ссылку</string>
+    <string name="posylka_detail_not_found">Посылка не найдена</string>
+
+    <!-- Actions -->
+    <string name="posylka_action_archive">В архив</string>
+    <string name="posylka_action_unarchive">Вернуть из архива</string>
+    <string name="posylka_action_cancel">Отмена</string>
+    <string name="posylka_action_clear">Очистить</string>
+    <string name="posylka_action_close">Закрыть</string>
+    <string name="posylka_action_copy">Копировать</string>
+    <string name="posylka_action_delete">Удалить</string>
+    <string name="posylka_action_paste">Вставить</string>
+    <string name="posylka_action_refresh">Обновить</string>
+    <string name="posylka_action_save">Сохранить</string>
+    <string name="posylka_action_share">Поделиться</string>
+
+    <!-- Carriers & badges -->
+    <string name="posylka_carrier_nova_poshta">Новая почта</string>
+    <string name="posylka_carrier_ukrposhta">Укрпочта</string>
+    <string name="posylka_carrier_meest">Meest</string>
+    <string name="posylka_carrier_unknown">Перевозчик</string>
+    <string name="posylka_badge_demo">Демо</string>
+    <string name="posylka_badge_archived">В архиве</string>
+    <string name="posylka_cod_badge">Наложка %1$s ₴</string>
+
+    <!-- Parcels list -->
+    <string name="posylka_tab_active">Активные</string>
+    <string name="posylka_tab_delivered">Полученные</string>
+    <string name="posylka_tab_archived">Архив</string>
+    <string name="posylka_search_placeholder">Поиск по названию, ТТН или городу…</string>
+    <string name="posylka_search_clear">Очистить поиск</string>
+    <string name="posylka_add_parcel">Добавить посылку</string>
+    <string name="posylka_load_demo">Загрузить демо-посылки</string>
+    <string name="posylka_card_more">Действия с посылкой</string>
+    <string name="posylka_clipboard_banner_title">Трек-номер в буфере обмена</string>
+    <string name="posylka_clipboard_detected">Найдено в буфере: %1$s</string>
+    <string name="posylka_clipboard_add">Добавить</string>
+    <string name="posylka_clipboard_dismiss">Скрыть подсказку</string>
+    <string name="posylka_status_pending">Ожидает обновления статуса…</string>
+    <string name="posylka_error_token_required">Добавьте API-токен в Настройках или откройте сайт перевозчика</string>
+    <string name="posylka_error_unknown_carrier">Перевозчик не определён автоматически</string>
+    <string name="posylka_stage_created">Создано</string>
+    <string name="posylka_stage_transit">В пути</string>
+    <string name="posylka_stage_branch">В отделении</string>
+    <string name="posylka_stage_delivered">Получено</string>
+    <string name="posylka_stage_in_transit">В пути</string>
+    <string name="posylka_stage_arrived_branch">Прибыло в отделение</string>
+    <string name="posylka_stage_out_for_delivery">У курьера</string>
+    <string name="posylka_stage_problem">Требует внимания</string>
+    <string name="posylka_stage_unknown">Статус уточняется</string>
+    <string name="posylka_delete_title">Удалить посылку?</string>
+    <string name="posylka_delete_message">«%1$s» будет удалена из списка. Это действие нельзя отменить.</string>
+    <string name="posylka_empty_title">Пока нет посылок</string>
+    <string name="posylka_empty_body">Добавьте трек-номер Новой почты, Укрпочты или Meest либо попробуйте демо-посылки.</string>
+    <string name="posylka_empty_active_title">Нет активных посылок</string>
+    <string name="posylka_empty_active_body">Здесь появятся отправления, которые сейчас в пути или ждут в отделении.</string>
+    <string name="posylka_empty_delivered_title">Полученных посылок нет</string>
+    <string name="posylka_empty_delivered_body">Когда посылка будет вручена, она автоматически появится здесь.</string>
+    <string name="posylka_empty_archived_title">Архив пуст</string>
+    <string name="posylka_empty_archived_body">Перемещайте завершённые отправления в архив, чтобы держать список в порядке.</string>
+    <string name="posylka_empty_search_title">Ничего не найдено</string>
+    <string name="posylka_empty_search_body">Попробуйте другой запрос или очистите строку поиска.</string>
+
+    <!-- Add parcel sheet -->
+    <string name="posylka_add_sheet_title">Новая посылка</string>
+    <string name="posylka_add_sheet_subtitle">Вставьте ТТН или трек-номер — перевозчик определится автоматически</string>
+    <string name="posylka_field_tracking_label">Трек-номер / ТТН</string>
+    <string name="posylka_field_tracking_placeholder">20450987654321</string>
+    <string name="posylka_add_error_empty_track">Введите или вставьте трек-номер</string>
+    <string name="posylka_add_error_short_track">Трек-номер слишком короткий (мин. 6 символов)</string>
+    <string name="posylka_add_error_select_carrier">Выберите перевозчика вручную</string>
+    <string name="posylka_carrier_autodetected">Определён: %1$s</string>
+    <string name="posylka_carrier_select_hint">Нетипичный формат — выберите перевозчика ниже</string>
+    <string name="posylka_field_carrier_label">Перевозчик</string>
+    <string name="posylka_carrier_badge_auto">Авто</string>
+    <string name="posylka_carrier_badge_manual">Вручную</string>
+    <string name="posylka_field_title_label">Название посылки (необязательно)</string>
+    <string name="posylka_field_title_placeholder">Например: Книги, кофеварка, плёнка…</string>
+    <string name="posylka_field_phone_label">Телефон получателя (необязательно)</string>
+    <string name="posylka_field_phone_placeholder">+380 67 123 45 67</string>
+    <string name="posylka_field_phone_hint">Для полных деталей отделения и наложенного платежа Новой почты</string>
+    <string name="posylka_add_action_save">Отслеживать</string>
+
+    <!-- Parcel detail -->
+    <string name="posylka_detail_delete_title">Удалить посылку?</string>
+    <string name="posylka_detail_delete_body">«%1$s» и её история перемещений будут удалены.</string>
+    <string name="posylka_detail_tracking_label">Трек-номер</string>
+    <string name="posylka_detail_scheduled_date">Ориентировочная дата доставки: %1$s</string>
+    <string name="posylka_detail_last_updated">Обновлено: %1$s</string>
+    <string name="posylka_detail_never_updated">Ещё не обновлялось</string>
+    <string name="posylka_detail_progress_created">Создано</string>
+    <string name="posylka_detail_progress_transit">В пути</string>
+    <string name="posylka_detail_progress_branch">В отделении</string>
+    <string name="posylka_detail_progress_delivered">Получено</string>
+    <string name="posylka_detail_token_note_title">Нужен API-токен</string>
+    <string name="posylka_detail_token_note_body">Для автоматического обновления %1$s добавьте персональный токен в Настройках или откройте официальную страницу отслеживания ниже.</string>
+    <string name="posylka_detail_unknown_carrier_note">Формат трек-номера не распознан. Вы можете открыть официальную страницу отслеживания вручную.</string>
+    <string name="posylka_detail_error_title">Не удалось обновить</string>
+    <string name="posylka_detail_retry">Повторить</string>
+    <string name="posylka_detail_open_official_web">Открыть на сайте перевозчика</string>
+    <string name="posylka_detail_route_title">Маршрут и доставка</string>
+    <string name="posylka_detail_route_from">Откуда</string>
+    <string name="posylka_detail_route_to">Куда</string>
+    <string name="posylka_detail_branch_label">Отделение / почтомат</string>
+    <string name="posylka_detail_phone_label">Телефон получателя</string>
+    <string name="posylka_detail_weight_label">Вес</string>
+    <string name="posylka_detail_weight_value">%1$s кг</string>
+    <string name="posylka_detail_cost_label">Доставка</string>
+    <string name="posylka_detail_cost_value">%1$s грн</string>
+    <string name="posylka_detail_cod_label">Наложенный платёж</string>
+    <string name="posylka_detail_cod_value">%1$s грн</string>
+    <string name="posylka_detail_timeline_title">История перемещений</string>
+    <string name="posylka_detail_timeline_empty">Событий отслеживания пока нет. Нажмите «Обновить» или откройте официальный сайт.</string>
+
+    <!-- Settings screen -->
+    <string name="posylka_settings_title">Настройки</string>
+    <string name="posylka_settings_section_appearance">Оформление и язык</string>
+    <string name="posylka_settings_theme_label">Тема</string>
+    <string name="posylka_settings_theme_system">Системная</string>
+    <string name="posylka_settings_theme_light">Светлая</string>
+    <string name="posylka_settings_theme_night">Ночная</string>
+    <string name="posylka_settings_dynamic_colors_title">Динамические цвета Material You</string>
+    <string name="posylka_settings_dynamic_colors_subtitle">Подстраивать палитру под обои</string>
+    <string name="posylka_settings_language_label">Язык приложения</string>
+    <string name="posylka_settings_lang_uk">Українська</string>
+    <string name="posylka_settings_lang_en">English</string>
+    <string name="posylka_settings_lang_ru">Русский</string>
+    <string name="posylka_settings_section_sync">Уведомления и синхронизация</string>
+    <string name="posylka_settings_notifications_title">Уведомления о смене статуса</string>
+    <string name="posylka_settings_notifications_subtitle">Сообщать, когда посылка прибыла или сменила статус</string>
+    <string name="posylka_settings_notif_permission_granted">Разрешение на уведомления выдано</string>
+    <string name="posylka_settings_notif_permission_needed">Разрешите уведомления, чтобы получать обновления в фоне.</string>
+    <string name="posylka_settings_notif_permission_grant">Разрешить</string>
+    <string name="posylka_settings_notif_open_system">Системные</string>
+    <string name="posylka_settings_interval_label">Интервал фонового обновления</string>
+    <string name="posylka_settings_interval_30m">30 мин</string>
+    <string name="posylka_settings_interval_1h">1 ч</string>
+    <string name="posylka_settings_interval_2h">2 ч</string>
+    <string name="posylka_settings_interval_4h">4 ч</string>
+    <string name="posylka_settings_section_api_keys">Ключи API перевозчиков</string>
+    <string name="posylka_settings_api_keys_info">Новая почта работает без ключа. Персональные токены Укрпочты и Meest необязательны и хранятся только локально на устройстве.</string>
+    <string name="posylka_settings_np_key_label">Новая почта (необязательно)</string>
+    <string name="posylka_settings_np_key_hint">Персональный API-ключ из кабинета</string>
+    <string name="posylka_settings_up_token_label">Укрпочта</string>
+    <string name="posylka_settings_up_token_hint">Bearer-токен статусного API</string>
+    <string name="posylka_settings_meest_token_label">Meest</string>
+    <string name="posylka_settings_meest_token_hint">Токен Meest OpenAPI v3</string>
+    <string name="posylka_settings_key_saved_badge">Сохранено</string>
+    <string name="posylka_settings_key_toggle_visibility">Показать или скрыть ключ</string>
+    <string name="posylka_settings_section_about">О приложении</string>
+    <string name="posylka_settings_about_version">Посылка v%1$s</string>
+    <string name="posylka_settings_about_tagline">Спокойный приватный трекер посылок по Украине без рекламы и аналитики.</string>
+    <string name="posylka_settings_about_site_title">Сайт автора</string>
+    <string name="posylka_settings_about_github_title">Исходный код на GitHub</string>
+
+    <!-- Notifications -->
+    <string name="posylka_notif_channel_name">Обновления посылок</string>
+    <string name="posylka_notif_channel_desc">Уведомления, когда посылка меняет статус или прибывает в отделение</string>
+    <string name="posylka_notif_status_title">📦 %1$s — %2$s</string>
+    <string name="posylka_notif_body_fallback">Обновлён статус отправления %1$s</string>
+    <string name="posylka_notif_stage_created">Создано</string>
+    <string name="posylka_notif_stage_in_transit">В пути</string>
+    <string name="posylka_notif_stage_arrived_branch">Прибыло в отделение</string>
+    <string name="posylka_notif_stage_out_for_delivery">У курьера</string>
+    <string name="posylka_notif_stage_delivered">Получено</string>
+    <string name="posylka_notif_stage_problem">Требует внимания</string>
+    <string name="posylka_notif_stage_updated">Статус обновлён</string>
+</resources>

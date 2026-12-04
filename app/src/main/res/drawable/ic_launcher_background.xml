@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Warm pastel paper canvas -->
+    <path
+        android:fillColor="#FAF5EB"
+        android:pathData="M0,0 H108 V108 H0 Z" />
+
+    <!-- Soft warm sand aura -->
+    <path
+        android:fillColor="#F2E8D9"
+        android:pathData="M54,12 A42,42 0 1,0 54,96 A42,42 0 1,0 54,12 Z" />
+
+    <!-- Delicate peach-cream highlight halo behind the parcel -->
+    <path
+        android:fillColor="#F7E5D8"
+        android:fillAlpha="0.85"
+        android:pathData="M54,22 A31,31 0 1,0 54,84 A31,31 0 1,0 54,22 Z" />
+</vector>
