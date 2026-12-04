@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DoneAll
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.LocalShipping
 import androidx.compose.material.icons.rounded.MoreVert
@@ -858,14 +859,20 @@ private fun ParcelStatusLine(parcel: Parcel) {
         }
 
         if (errorText != null) {
-            val isSoftNote = parcel.lastError == ERROR_TOKEN_REQUIRED || parcel.lastError == ERROR_UNKNOWN_CARRIER
-            val tint = if (isSoftNote) colors.upAmber else colors.problemRed
+            val isTokenFallback = parcel.lastError == ERROR_TOKEN_REQUIRED
+            val isUnknownCarrier = parcel.lastError == ERROR_UNKNOWN_CARRIER
+            val tint = when {
+                isTokenFallback -> colors.mutedInk
+                isUnknownCarrier -> colors.upAmber
+                else -> colors.problemRed
+            }
+            val icon = if (isTokenFallback) Icons.Rounded.Info else Icons.Rounded.WarningAmber
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.WarningAmber,
+                    imageVector = icon,
                     contentDescription = null,
                     tint = tint,
                     modifier = Modifier.size(14.dp),
@@ -1163,6 +1170,7 @@ private fun carrierNameRes(carrier: Carrier): Int = when (carrier) {
     Carrier.NOVA_POSHTA -> R.string.posylka_carrier_nova_poshta
     Carrier.UKRPOSHTA -> R.string.posylka_carrier_ukrposhta
     Carrier.MEEST -> R.string.posylka_carrier_meest
+    Carrier.CHINA_INTL -> R.string.posylka_carrier_china_intl
     Carrier.UNKNOWN -> R.string.posylka_carrier_unknown
 }
 

@@ -85,6 +85,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import ua.rienquunreve.posylka.BuildConfig
 import ua.rienquunreve.posylka.R
 import ua.rienquunreve.posylka.data.repo.ParcelsRepository
 import ua.rienquunreve.posylka.domain.detect.CarrierDetector
@@ -203,11 +204,11 @@ fun ParcelDetailScreen(
                 )
             }
 
+            val officialWebPreferred = isOfficialWebPreferred(parcel)
             val lastError = parcel.lastError
-            if (!lastError.isNullOrBlank()) {
+            if (!officialWebPreferred && !lastError.isNullOrBlank()) {
                 item(key = "notice") {
                     ParcelNoticeCard(
-                        carrier = parcel.carrier,
                         lastError = lastError,
                         onRetry = onRefresh,
                     )
@@ -555,51 +556,11 @@ private fun DeliveryProgressSteps(stage: DeliveryStage) {
 
 @Composable
 private fun ParcelNoticeCard(
-    carrier: Carrier,
     lastError: String,
     onRetry: () -> Unit,
 ) {
     val colors = PosylkaTheme.colors
     when (lastError) {
-        ParcelsRepository.ERROR_TOKEN_REQUIRED -> {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = colors.upContainer,
-                border = BorderStroke(1.dp, colors.upAmber.copy(alpha = 0.45f)),
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.Top,
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Info,
-                        contentDescription = null,
-                        tint = colors.upAmber,
-                        modifier = Modifier
-                            .padding(top = 1.dp)
-                            .size(20.dp),
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            text = stringResource(R.string.posylka_detail_token_note_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.posylka_detail_token_note_body,
-                                carrierLabel(carrier),
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                        )
-                    }
-                }
-            }
-        }
-
         ParcelsRepository.ERROR_UNKNOWN_CARRIER -> {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -681,14 +642,64 @@ private fun ParcelActionsBlock(
     onShareTracking: () -> Unit,
 ) {
     val colors = PosylkaTheme.colors
-    val emphasizeOfficialWeb = parcel.lastError == ParcelsRepository.ERROR_TOKEN_REQUIRED ||
+    val officialWebPreferred = isOfficialWebPreferred(parcel)
+    val emphasizeOfficialWeb = officialWebPreferred ||
         parcel.lastError == ParcelsRepository.ERROR_UNKNOWN_CARRIER
+    val buttonLabel = officialWebButtonLabel(parcel.carrier)
 
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (emphasizeOfficialWeb) {
+        if (officialWebPreferred) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = colors.containerFor(parcel.carrier),
+                border = BorderStroke(1.dp, colors.accentFor(parcel.carrier).copy(alpha = 0.3f)),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Info,
+                            contentDescription = null,
+                            tint = colors.accentFor(parcel.carrier),
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.posylka_detail_official_web_note),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                        )
+                    }
+                    Button(
+                        onClick = { onOpenOfficialWeb(officialUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp, horizontal = 16.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = buttonLabel,
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
+            }
+        } else if (emphasizeOfficialWeb) {
             Button(
                 onClick = { onOpenOfficialWeb(officialUrl) },
                 modifier = Modifier.fillMaxWidth(),
@@ -702,7 +713,7 @@ private fun ParcelActionsBlock(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.posylka_detail_open_official_web),
+                    text = buttonLabel,
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
@@ -726,7 +737,7 @@ private fun ParcelActionsBlock(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.posylka_detail_open_official_web),
+                    text = buttonLabel,
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
@@ -1282,7 +1293,27 @@ private fun carrierLabel(carrier: Carrier): String = when (carrier) {
     Carrier.NOVA_POSHTA -> stringResource(R.string.posylka_carrier_nova_poshta)
     Carrier.UKRPOSHTA -> stringResource(R.string.posylka_carrier_ukrposhta)
     Carrier.MEEST -> stringResource(R.string.posylka_carrier_meest)
+    Carrier.CHINA_INTL -> stringResource(R.string.posylka_carrier_china_intl)
     Carrier.UNKNOWN -> stringResource(R.string.posylka_carrier_unknown)
+}
+
+@Composable
+private fun officialWebButtonLabel(carrier: Carrier): String = when (carrier) {
+    Carrier.UKRPOSHTA -> stringResource(R.string.posylka_detail_track_ukrposhta)
+    Carrier.MEEST -> stringResource(R.string.posylka_detail_track_meest)
+    Carrier.NOVA_POSHTA, Carrier.CHINA_INTL, Carrier.UNKNOWN ->
+        stringResource(R.string.posylka_detail_open_official_web)
+}
+
+private fun isOfficialWebPreferred(parcel: Parcel): Boolean {
+    if (parcel.isDemo) return false
+    if (parcel.lastError == ParcelsRepository.ERROR_TOKEN_REQUIRED) return true
+    val tokenBlank = when (parcel.carrier) {
+        Carrier.UKRPOSHTA -> BuildConfig.UKRPOSHTA_BEARER_TOKEN.isBlank()
+        Carrier.MEEST -> BuildConfig.MEEST_API_TOKEN.isBlank()
+        else -> false
+    }
+    return tokenBlank && (!parcel.lastError.isNullOrBlank() || parcel.statusText.isBlank())
 }
 
 @Composable

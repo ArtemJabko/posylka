@@ -323,9 +323,6 @@ fun PosylkaAppRoot(
                     onDynamicColorsChange = viewModel::setDynamicColors,
                     onNotificationsEnabledChange = viewModel::setNotificationsEnabled,
                     onSyncIntervalChange = viewModel::setSyncInterval,
-                    onSaveNovaPoshtaKey = viewModel::setNovaPoshtaKey,
-                    onSaveUkrposhtaToken = viewModel::setUkrposhtaToken,
-                    onSaveMeestToken = viewModel::setMeestToken,
                     onOpenUrl = { url ->
                         if (!openExternalUrl(context, url)) {
                             coroutineScope.launch {

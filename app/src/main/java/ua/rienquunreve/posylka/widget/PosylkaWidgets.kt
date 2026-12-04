@@ -59,6 +59,8 @@ import ua.rienquunreve.posylka.ui.theme.NightProblemRed
 import ua.rienquunreve.posylka.ui.theme.NightSage
 import ua.rienquunreve.posylka.ui.theme.NightSageContainer
 import ua.rienquunreve.posylka.ui.theme.NightSageInk
+import ua.rienquunreve.posylka.ui.theme.NightSlateBlueContainer
+import ua.rienquunreve.posylka.ui.theme.NightSlateBlueInk
 import ua.rienquunreve.posylka.ui.theme.NightSurface
 import ua.rienquunreve.posylka.ui.theme.NightTape
 import ua.rienquunreve.posylka.ui.theme.NightTapeContainer
@@ -80,6 +82,8 @@ import ua.rienquunreve.posylka.ui.theme.PaperProblemSoft
 import ua.rienquunreve.posylka.ui.theme.PaperSageDeep
 import ua.rienquunreve.posylka.ui.theme.PaperSageInk
 import ua.rienquunreve.posylka.ui.theme.PaperSageSoft
+import ua.rienquunreve.posylka.ui.theme.PaperSlateBlueInk
+import ua.rienquunreve.posylka.ui.theme.PaperSlateBlueSoft
 import ua.rienquunreve.posylka.ui.theme.PaperSurface
 import ua.rienquunreve.posylka.ui.theme.PaperTerracotta
 import ua.rienquunreve.posylka.ui.theme.PaperTerracottaDeep
@@ -160,6 +164,8 @@ private data class WidgetPalette(
     val upInk: ColorProvider,
     val meestBg: ColorProvider,
     val meestInk: ColorProvider,
+    val cnBg: ColorProvider,
+    val cnInk: ColorProvider,
     val unknownBg: ColorProvider,
     val unknownInk: ColorProvider,
     val arrivedAccent: ColorProvider,
@@ -173,6 +179,7 @@ private data class WidgetPalette(
         Carrier.NOVA_POSHTA -> npBg
         Carrier.UKRPOSHTA -> upBg
         Carrier.MEEST -> meestBg
+        Carrier.CHINA_INTL -> cnBg
         Carrier.UNKNOWN -> unknownBg
     }
 
@@ -180,6 +187,7 @@ private data class WidgetPalette(
         Carrier.NOVA_POSHTA -> npInk
         Carrier.UKRPOSHTA -> upInk
         Carrier.MEEST -> meestInk
+        Carrier.CHINA_INTL -> cnInk
         Carrier.UNKNOWN -> unknownInk
     }
 
@@ -654,6 +662,8 @@ private fun buildWidgetPalette(
         upInk = themedColor(themeMode, PaperAmberInk, NightTapeInk),
         meestBg = themedColor(themeMode, PaperSageSoft, NightSageContainer),
         meestInk = themedColor(themeMode, PaperSageInk, NightSageInk),
+        cnBg = themedColor(themeMode, PaperSlateBlueSoft, NightSlateBlueContainer),
+        cnInk = themedColor(themeMode, PaperSlateBlueInk, NightSlateBlueInk),
         unknownBg = themedColor(themeMode, PaperSurface, NightSurface),
         unknownInk = themedColor(themeMode, PaperMuted, NightMuted),
         arrivedAccent = themedColor(themeMode, PaperAmber, NightTape),
@@ -689,6 +699,7 @@ private fun carrierShortLabel(context: Context, carrier: Carrier): String = when
     Carrier.NOVA_POSHTA -> context.getString(R.string.carrier_short_np)
     Carrier.UKRPOSHTA -> context.getString(R.string.carrier_short_up)
     Carrier.MEEST -> context.getString(R.string.carrier_short_meest)
+    Carrier.CHINA_INTL -> context.getString(R.string.carrier_short_cn)
     Carrier.UNKNOWN -> context.getString(R.string.carrier_short_unknown)
 }
 

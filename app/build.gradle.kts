@@ -32,6 +32,19 @@ val hasReleaseSigning = releaseKeystoreFile != null &&
     releaseKeyAlias != null &&
     releaseKeyPassword != null
 
+val secretsPropsFile = rootProject.file("secrets.properties")
+val secretsProps = Properties().apply {
+    if (secretsPropsFile.isFile) {
+        secretsPropsFile.inputStream().use { load(it) }
+    }
+}
+fun resolveSecret(propKey: String, envKey: String): String =
+    secretsProps.getProperty(propKey)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: System.getenv(envKey)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: ""
+fun escapeBuildConfigString(value: String): String =
+    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "ua.rienquunreve.posylka"
     compileSdk = 35
@@ -40,10 +53,18 @@ android {
         applicationId = "ua.rienquunreve.posylka"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+
+        val novaPoshtaApiKey = resolveSecret("NOVA_POSHTA_API_KEY", "POSYLKA_NOVA_POSHTA_API_KEY")
+        val ukrposhtaBearerToken = resolveSecret("UKRPOSHTA_BEARER_TOKEN", "POSYLKA_UKRPOSHTA_BEARER_TOKEN")
+        val meestApiToken = resolveSecret("MEEST_API_TOKEN", "POSYLKA_MEEST_API_TOKEN")
+
+        buildConfigField("String", "NOVA_POSHTA_API_KEY", escapeBuildConfigString(novaPoshtaApiKey))
+        buildConfigField("String", "UKRPOSHTA_BEARER_TOKEN", escapeBuildConfigString(ukrposhtaBearerToken))
+        buildConfigField("String", "MEEST_API_TOKEN", escapeBuildConfigString(meestApiToken))
     }
 
     signingConfigs {

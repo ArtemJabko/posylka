@@ -24,30 +24,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -55,8 +47,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -69,7 +59,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,13 +66,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -114,9 +99,6 @@ fun SettingsScreen(
     onDynamicColorsChange: (Boolean) -> Unit,
     onNotificationsEnabledChange: (Boolean) -> Unit,
     onSyncIntervalChange: (Int) -> Unit,
-    onSaveNovaPoshtaKey: (String) -> Unit,
-    onSaveUkrposhtaToken: (String) -> Unit,
-    onSaveMeestToken: (String) -> Unit,
     onOpenUrl: (String) -> Unit,
     modifier: Modifier = Modifier,
     onLanguageChange: ((String) -> Unit)? = null,
@@ -341,73 +323,7 @@ fun SettingsScreen(
                 }
             }
 
-            // 3. Carrier API Keys (optional)
-            item(key = "api_keys") {
-                SettingsSectionCard(
-                    title = stringResource(R.string.posylka_settings_section_api_keys),
-                    icon = Icons.Rounded.Key,
-                    accentColor = colors.meestSage,
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
-                            color = colors.softSurface,
-                            border = BorderStroke(1.dp, colors.hairline),
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalAlignment = Alignment.Top,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Info,
-                                    contentDescription = null,
-                                    tint = colors.mutedInk,
-                                    modifier = Modifier
-                                        .padding(top = 1.dp)
-                                        .size(18.dp),
-                                )
-                                Text(
-                                    text = stringResource(R.string.posylka_settings_api_keys_info),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
-                                )
-                            }
-                        }
-
-                        CarrierTokenEditor(
-                            label = stringResource(R.string.posylka_settings_np_key_label),
-                            placeholder = stringResource(R.string.posylka_settings_np_key_hint),
-                            dotColor = colors.npTerracotta,
-                            savedValue = settings.novaPoshtaApiKey,
-                            onSave = onSaveNovaPoshtaKey,
-                        )
-
-                        HorizontalDivider(color = colors.hairline)
-
-                        CarrierTokenEditor(
-                            label = stringResource(R.string.posylka_settings_up_token_label),
-                            placeholder = stringResource(R.string.posylka_settings_up_token_hint),
-                            dotColor = colors.upAmber,
-                            savedValue = settings.ukrposhtaToken,
-                            onSave = onSaveUkrposhtaToken,
-                        )
-
-                        HorizontalDivider(color = colors.hairline)
-
-                        CarrierTokenEditor(
-                            label = stringResource(R.string.posylka_settings_meest_token_label),
-                            placeholder = stringResource(R.string.posylka_settings_meest_token_hint),
-                            dotColor = colors.meestSage,
-                            savedValue = settings.meestToken,
-                            onSave = onSaveMeestToken,
-                        )
-                    }
-                }
-            }
-
-            // 4. About
+            // 3. About
             item(key = "about") {
                 SettingsSectionCard(
                     title = stringResource(R.string.posylka_settings_section_about),
@@ -699,168 +615,6 @@ private fun <T> WarmSegmentedSelector(
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
                     )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CarrierTokenEditor(
-    label: String,
-    placeholder: String,
-    dotColor: Color,
-    savedValue: String,
-    onSave: (String) -> Unit,
-) {
-    val colors = PosylkaTheme.colors
-    val focusManager = LocalFocusManager.current
-    var draft by rememberSaveable(savedValue) { mutableStateOf(savedValue) }
-    var visible by rememberSaveable { mutableStateOf(false) }
-
-    val trimmedDraft = draft.trim()
-    val hasUnsavedChanges = trimmedDraft != savedValue.trim()
-    val isConfigured = savedValue.isNotBlank()
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(dotColor),
-                )
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            if (isConfigured && !hasUnsavedChanges) {
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = colors.deliveredContainer,
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Check,
-                            contentDescription = null,
-                            tint = colors.deliveredSage,
-                            modifier = Modifier.size(12.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.posylka_settings_key_saved_badge),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.deliveredSage,
-                        )
-                    }
-                }
-            }
-        }
-
-        OutlinedTextField(
-            value = draft,
-            onValueChange = { draft = it },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            placeholder = {
-                Text(
-                    text = placeholder,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.mutedInk,
-                )
-            },
-            visualTransformation = if (visible) {
-                VisualTransformation.None
-            } else {
-                PasswordVisualTransformation()
-            },
-            trailingIcon = {
-                IconButton(onClick = { visible = !visible }) {
-                    Icon(
-                        imageVector = if (visible) {
-                            Icons.Rounded.VisibilityOff
-                        } else {
-                            Icons.Rounded.Visibility
-                        },
-                        contentDescription = stringResource(
-                            R.string.posylka_settings_key_toggle_visibility,
-                        ),
-                        tint = colors.mutedInk,
-                    )
-                }
-            },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    focusManager.clearFocus()
-                    if (hasUnsavedChanges) {
-                        onSave(trimmedDraft)
-                    }
-                },
-            ),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = colors.hairline,
-                focusedContainerColor = colors.softSurface.copy(alpha = 0.45f),
-                unfocusedContainerColor = colors.softSurface.copy(alpha = 0.3f),
-            ),
-        )
-
-        if (hasUnsavedChanges || isConfigured) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (draft.isNotEmpty() || isConfigured) {
-                    TextButton(
-                        onClick = {
-                            draft = ""
-                            focusManager.clearFocus()
-                            if (isConfigured) {
-                                onSave("")
-                            }
-                        },
-                    ) {
-                        Text(
-                            text = stringResource(R.string.posylka_action_clear),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.mutedInk,
-                        )
-                    }
-                }
-                if (hasUnsavedChanges) {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    FilledTonalButton(
-                        onClick = {
-                            focusManager.clearFocus()
-                            onSave(trimmedDraft)
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.posylka_action_save),
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                    }
                 }
             }
         }

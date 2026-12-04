@@ -79,6 +79,7 @@ private val SELECTABLE_CARRIERS = listOf(
     Carrier.NOVA_POSHTA,
     Carrier.UKRPOSHTA,
     Carrier.MEEST,
+    Carrier.CHINA_INTL,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -326,23 +327,30 @@ fun AddParcelDialog(
                     }
                 }
 
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .selectableGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    SELECTABLE_CARRIERS.forEach { carrier ->
-                        val selected = effectiveCarrier == carrier
-                        CarrierOverrideChip(
-                            carrier = carrier,
-                            selected = selected,
-                            onClick = {
-                                manualCarrier = if (carrier == detectedCarrier) null else carrier
-                                showValidationError = false
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
+                    SELECTABLE_CARRIERS.chunked(2).forEach { rowCarriers ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            rowCarriers.forEach { carrier ->
+                                val selected = effectiveCarrier == carrier
+                                CarrierOverrideChip(
+                                    carrier = carrier,
+                                    selected = selected,
+                                    onClick = {
+                                        manualCarrier = if (carrier == detectedCarrier) null else carrier
+                                        showValidationError = false
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
                     }
                 }
 
@@ -531,5 +539,6 @@ private fun sheetCarrierNameRes(carrier: Carrier): Int = when (carrier) {
     Carrier.NOVA_POSHTA -> R.string.posylka_carrier_nova_poshta
     Carrier.UKRPOSHTA -> R.string.posylka_carrier_ukrposhta
     Carrier.MEEST -> R.string.posylka_carrier_meest
+    Carrier.CHINA_INTL -> R.string.posylka_carrier_china_intl
     Carrier.UNKNOWN -> R.string.posylka_carrier_unknown
 }

@@ -6,6 +6,7 @@ import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 import ua.rienquunreve.posylka.data.db.PosylkaDatabase
 import ua.rienquunreve.posylka.data.prefs.SettingsRepository
+import ua.rienquunreve.posylka.data.provider.CainiaoProvider
 import ua.rienquunreve.posylka.data.provider.CarrierProvider
 import ua.rienquunreve.posylka.data.provider.MeestProvider
 import ua.rienquunreve.posylka.data.provider.NovaPoshtaProvider
@@ -23,7 +24,7 @@ class AppContainer(context: Context) {
         .writeTimeout(15, TimeUnit.SECONDS)
         .addInterceptor { chain ->
             val request = chain.request().newBuilder()
-                .header("User-Agent", "Posylka/1.0 (Android; +https://rienquunreve.com)")
+                .header("User-Agent", "Posylka/${BuildConfig.VERSION_NAME} (Android; +https://rienquunreve.com)")
                 .build()
             chain.proceed(request)
         }
@@ -42,16 +43,17 @@ class AppContainer(context: Context) {
     val novaPoshtaProvider: NovaPoshtaProvider = NovaPoshtaProvider(httpClient)
     val ukrposhtaProvider: UkrposhtaProvider = UkrposhtaProvider(httpClient)
     val meestProvider: MeestProvider = MeestProvider(httpClient)
+    val cainiaoProvider: CainiaoProvider = CainiaoProvider(httpClient)
 
     val providers: Map<Carrier, CarrierProvider> = mapOf(
         Carrier.NOVA_POSHTA to novaPoshtaProvider,
         Carrier.UKRPOSHTA to ukrposhtaProvider,
         Carrier.MEEST to meestProvider,
+        Carrier.CHINA_INTL to cainiaoProvider,
     )
 
     val parcels: ParcelsRepository = ParcelsRepository(
         dao = database.parcelDao(),
-        settings = settings,
         providers = providers,
     )
 }

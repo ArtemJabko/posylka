@@ -55,6 +55,10 @@ val PaperProblemRed = Color(0xFFA94D3E)
 val PaperProblemSoft = Color(0xFFF6DCD6)
 val PaperProblemInk = Color(0xFF5A2118)
 
+val PaperSlateBlue = Color(0xFF586E82)
+val PaperSlateBlueSoft = Color(0xFFE3EBF2)
+val PaperSlateBlueInk = Color(0xFF2D3C4A)
+
 // Warm espresso paper palette — Night
 val NightBg = Color(0xFF1E1916)
 val NightSurface = Color(0xFF27201C)
@@ -82,6 +86,10 @@ val NightProblemRed = Color(0xFFE38B7B)
 val NightProblemContainer = Color(0xFF56251C)
 val NightProblemInk = Color(0xFFFAD8D1)
 
+val NightSlateBlue = Color(0xFFA3BCD2)
+val NightSlateBlueContainer = Color(0xFF26323D)
+val NightSlateBlueInk = Color(0xFFDCE8F3)
+
 @Immutable
 data class PosylkaColors(
     val isDark: Boolean,
@@ -91,6 +99,8 @@ data class PosylkaColors(
     val upContainer: Color,
     val meestSage: Color,
     val meestContainer: Color,
+    val chinaSlate: Color,
+    val chinaContainer: Color,
     val deliveredSage: Color,
     val deliveredContainer: Color,
     val transitPeach: Color,
@@ -106,6 +116,7 @@ data class PosylkaColors(
         Carrier.NOVA_POSHTA -> npTerracotta
         Carrier.UKRPOSHTA -> upAmber
         Carrier.MEEST -> meestSage
+        Carrier.CHINA_INTL -> chinaSlate
         Carrier.UNKNOWN -> mutedInk
     }
 
@@ -113,6 +124,7 @@ data class PosylkaColors(
         Carrier.NOVA_POSHTA -> npContainer
         Carrier.UKRPOSHTA -> upContainer
         Carrier.MEEST -> meestContainer
+        Carrier.CHINA_INTL -> chinaContainer
         Carrier.UNKNOWN -> softSurface
     }
 
@@ -145,6 +157,8 @@ private val LightPosylkaColors = PosylkaColors(
     upContainer = PaperAmberSoft,
     meestSage = PaperSageDeep,
     meestContainer = PaperSageSoft,
+    chinaSlate = PaperSlateBlue,
+    chinaContainer = PaperSlateBlueSoft,
     deliveredSage = PaperSageDeep,
     deliveredContainer = PaperSageSoft,
     transitPeach = PaperPeach,
@@ -165,6 +179,8 @@ private val NightPosylkaColors = PosylkaColors(
     upContainer = NightTapeContainer,
     meestSage = NightSage,
     meestContainer = NightSageContainer,
+    chinaSlate = NightSlateBlue,
+    chinaContainer = NightSlateBlueContainer,
     deliveredSage = NightSage,
     deliveredContainer = NightSageContainer,
     transitPeach = NightPeach,

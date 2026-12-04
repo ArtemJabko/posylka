@@ -3,10 +3,10 @@ package ua.rienquunreve.posylka.data.repo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import ua.rienquunreve.posylka.BuildConfig
 import ua.rienquunreve.posylka.data.db.ParcelDao
 import ua.rienquunreve.posylka.data.db.toDomain
 import ua.rienquunreve.posylka.data.db.toEntity
-import ua.rienquunreve.posylka.data.prefs.SettingsRepository
 import ua.rienquunreve.posylka.data.provider.CarrierProvider
 import ua.rienquunreve.posylka.data.provider.DemoCarrierProvider
 import ua.rienquunreve.posylka.domain.detect.CarrierDetector
@@ -15,10 +15,17 @@ import ua.rienquunreve.posylka.domain.model.DeliveryStage
 import ua.rienquunreve.posylka.domain.model.Parcel
 import ua.rienquunreve.posylka.domain.model.ParcelStatusChange
 
+private fun buildConfigTokenFor(carrier: Carrier): String = when (carrier) {
+    Carrier.NOVA_POSHTA -> BuildConfig.NOVA_POSHTA_API_KEY
+    Carrier.UKRPOSHTA -> BuildConfig.UKRPOSHTA_BEARER_TOKEN
+    Carrier.MEEST -> BuildConfig.MEEST_API_TOKEN
+    Carrier.CHINA_INTL, Carrier.UNKNOWN -> ""
+}
+
 class ParcelsRepository(
     private val dao: ParcelDao,
-    private val settings: SettingsRepository,
     private val providers: Map<Carrier, CarrierProvider>,
+    private val tokenProvider: (Carrier) -> String = ::buildConfigTokenFor,
     private val clock: () -> Long = { System.currentTimeMillis() },
 ) {
     val activeParcels: Flow<List<Parcel>> =
@@ -125,8 +132,7 @@ class ParcelsRepository(
             return unsupported
         }
 
-        val currentSettings = settings.current()
-        val token = currentSettings.tokenFor(effectiveCarrier)
+        val token = tokenProvider(effectiveCarrier)
 
         return try {
             val result = provider.track(

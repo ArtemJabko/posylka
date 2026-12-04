@@ -77,6 +77,43 @@ class CarrierDetectorTest {
     }
 
     @Test
+    fun detect_chinaIntlAndAliExpressTemuFormats_returnsChinaIntlAndPreservesUkrposhtaAndMeest() {
+        val chinaCodes = listOf(
+            "LP00648291047218",
+            "lp006000000000",
+            "AENM12345678",
+            "CNUA12345678",
+            "YT12345678901234",
+            "SY123456789",
+            "SYAE12345678901",
+            "UH12345678901",
+            "UH123456789TR",
+            "CAINIAO123456",
+            "RB123456789CN",
+            "LK123456789HK",
+            "LB123456789SG",
+            "UD123456789LV",
+            "LA123456789NL",
+            "EE123456789EE",
+            "EA123456789BE",
+            "RR123456789HU",
+            "CP123456789UZ",
+            "RE123456789MY",
+        )
+
+        chinaCodes.forEach { code ->
+            assertThat(CarrierDetector.detect(code)).isEqualTo(Carrier.CHINA_INTL)
+            assertThat(CarrierDetector.isValidTrackingNumber(code)).isTrue()
+        }
+
+        // Ukrposhta UA and Meest prefixes must stay with their respective carriers.
+        assertThat(CarrierDetector.detect("UH123456789UA")).isEqualTo(Carrier.UKRPOSHTA)
+        assertThat(CarrierDetector.detect("CV123456789CN")).isEqualTo(Carrier.MEEST)
+        assertThat(CarrierDetector.detect("RO123456789EE")).isEqualTo(Carrier.MEEST)
+        assertThat(CarrierDetector.detect("UA123456789MG")).isEqualTo(Carrier.MEEST)
+    }
+
+    @Test
     fun normalizeAndDetect_stripsWhitespaceHyphensDashesAndUnderscores() {
         assertThat(CarrierDetector.normalize("  20 4509-8765_4321\u00A0"))
             .isEqualTo("20450987654321")
@@ -181,6 +218,29 @@ class CarrierDetectorTest {
     }
 
     @Test
+    fun extractFromText_chinaIntlCodesInText_extractsNormalizedCode() {
+        assertThat(
+            CarrierDetector.extractFromText("AliExpress parcel LP00648291047218 is on the way"),
+        ).isEqualTo("LP00648291047218" to Carrier.CHINA_INTL)
+
+        assertThat(
+            CarrierDetector.extractFromText("Temu order AENM12345678 shipped"),
+        ).isEqualTo("AENM12345678" to Carrier.CHINA_INTL)
+
+        assertThat(
+            CarrierDetector.extractFromText("Track: cnua-12345678"),
+        ).isEqualTo("CNUA12345678" to Carrier.CHINA_INTL)
+
+        assertThat(
+            CarrierDetector.extractFromText("Yanwen YT12345678901234 departed"),
+        ).isEqualTo("YT12345678901234" to Carrier.CHINA_INTL)
+
+        assertThat(
+            CarrierDetector.extractFromText("Post: RB 123456789 CN arrived"),
+        ).isEqualTo("RB123456789CN" to Carrier.CHINA_INTL)
+    }
+
+    @Test
     fun extractFromText_ignoresPhonesPaymentCardsAndBlankText() {
         val nonTrackingTexts = listOf(
             "",
@@ -209,6 +269,9 @@ class CarrierDetectorTest {
 
         assertThat(CarrierDetector.officialWebUrl(Carrier.MEEST, "cv 123456789 de"))
             .isEqualTo("https://t.meest-group.com/ua/CV123456789DE")
+
+        assertThat(CarrierDetector.officialWebUrl(Carrier.CHINA_INTL, "lp00648291047218"))
+            .isEqualTo("https://global.cainiao.com/newDetail.htm?mailNoList=LP00648291047218")
 
         assertThat(CarrierDetector.officialWebUrl(Carrier.UNKNOWN, "0500123456789"))
             .isEqualTo("https://track.ukrposhta.ua/tracking_UA.html?barcode=0500123456789")

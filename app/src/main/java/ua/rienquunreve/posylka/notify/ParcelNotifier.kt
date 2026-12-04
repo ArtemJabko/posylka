@@ -268,6 +268,7 @@ class ParcelNotifier(context: Context) {
             Carrier.NOVA_POSHTA -> R.string.posylka_carrier_nova_poshta
             Carrier.UKRPOSHTA -> R.string.posylka_carrier_ukrposhta
             Carrier.MEEST -> R.string.posylka_carrier_meest
+            Carrier.CHINA_INTL -> R.string.posylka_carrier_china_intl
             Carrier.UNKNOWN -> R.string.posylka_carrier_unknown
         }
 

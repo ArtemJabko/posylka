@@ -13,12 +13,14 @@
     <string name="carrier_np">Новая почта</string>
     <string name="carrier_up">Укрпочта</string>
     <string name="carrier_meest">Meest</string>
+    <string name="carrier_cn">AliExpress / Temu</string>
     <string name="carrier_unknown">Другой перевозчик</string>
     <string name="carrier_auto">Автоопределение</string>
 
     <string name="carrier_short_np">НП</string>
     <string name="carrier_short_up">УП</string>
     <string name="carrier_short_meest">Meest</string>
+    <string name="carrier_short_cn">Ali</string>
     <string name="carrier_short_unknown">ТТН</string>
 
     <!-- Delivery stages -->
@@ -87,7 +89,6 @@
     <string name="action_back">Назад</string>
 
     <!-- Errors & notes -->
-    <string name="error_token_required">Нужен API-токен перевозчика в Настройках или откройте официальный сайт.</string>
     <string name="error_unknown_carrier">Не удалось определить перевозчика. Выберите его вручную.</string>
     <string name="error_network">Не удалось обновить статус. Проверьте подключение к интернету.</string>
     <string name="error_tracking_empty">Введите трек-номер</string>
@@ -112,12 +113,6 @@
     <string name="settings_sync_interval_title">Интервал фонового обновления</string>
     <string name="settings_sync_interval_minutes">%1$d мин</string>
     <string name="settings_sync_interval_hours">%1$d ч</string>
-
-    <string name="settings_tokens_section">Ключи API перевозчиков</string>
-    <string name="settings_tokens_hint">Новая почта работает без ключа. Токены Укрпочты и Meest хранятся только локально на устройстве.</string>
-    <string name="settings_token_np">API-ключ Новой почты (необязательно)</string>
-    <string name="settings_token_up">Bearer-токен Укрпочты</string>
-    <string name="settings_token_meest">Токен Meest OpenAPI</string>
 
     <string name="settings_demo_section">Демо-данные</string>
     <string name="settings_about_section">О приложении</string>
@@ -169,6 +164,7 @@
     <string name="posylka_carrier_nova_poshta">Новая почта</string>
     <string name="posylka_carrier_ukrposhta">Укрпочта</string>
     <string name="posylka_carrier_meest">Meest</string>
+    <string name="posylka_carrier_china_intl">AliExpress / Temu</string>
     <string name="posylka_carrier_unknown">Перевозчик</string>
     <string name="posylka_badge_demo">Демо</string>
     <string name="posylka_badge_archived">В архиве</string>
@@ -188,7 +184,7 @@
     <string name="posylka_clipboard_add">Добавить</string>
     <string name="posylka_clipboard_dismiss">Скрыть подсказку</string>
     <string name="posylka_status_pending">Ожидает обновления статуса…</string>
-    <string name="posylka_error_token_required">Добавьте API-токен в Настройках или откройте сайт перевозчика</string>
+    <string name="posylka_error_token_required">Подробный статус доступен на официальном сайте перевозчика</string>
     <string name="posylka_error_unknown_carrier">Перевозчик не определён автоматически</string>
     <string name="posylka_stage_created">Создано</string>
     <string name="posylka_stage_transit">В пути</string>
@@ -243,11 +239,12 @@
     <string name="posylka_detail_progress_transit">В пути</string>
     <string name="posylka_detail_progress_branch">В отделении</string>
     <string name="posylka_detail_progress_delivered">Получено</string>
-    <string name="posylka_detail_token_note_title">Нужен API-токен</string>
-    <string name="posylka_detail_token_note_body">Для автоматического обновления %1$s добавьте персональный токен в Настройках или откройте официальную страницу отслеживания ниже.</string>
+    <string name="posylka_detail_official_web_note">Подробный статус доступен на официальном сайте перевозчика</string>
     <string name="posylka_detail_unknown_carrier_note">Формат трек-номера не распознан. Вы можете открыть официальную страницу отслеживания вручную.</string>
     <string name="posylka_detail_error_title">Не удалось обновить</string>
     <string name="posylka_detail_retry">Повторить</string>
+    <string name="posylka_detail_track_ukrposhta">Отследить на сайте Укрпочты</string>
+    <string name="posylka_detail_track_meest">Отследить на сайте Meest</string>
     <string name="posylka_detail_open_official_web">Открыть на сайте перевозчика</string>
     <string name="posylka_detail_route_title">Маршрут и доставка</string>
     <string name="posylka_detail_route_from">Откуда</string>
@@ -288,16 +285,6 @@
     <string name="posylka_settings_interval_1h">1 ч</string>
     <string name="posylka_settings_interval_2h">2 ч</string>
     <string name="posylka_settings_interval_4h">4 ч</string>
-    <string name="posylka_settings_section_api_keys">Ключи API перевозчиков</string>
-    <string name="posylka_settings_api_keys_info">Новая почта работает без ключа. Персональные токены Укрпочты и Meest необязательны и хранятся только локально на устройстве.</string>
-    <string name="posylka_settings_np_key_label">Новая почта (необязательно)</string>
-    <string name="posylka_settings_np_key_hint">Персональный API-ключ из кабинета</string>
-    <string name="posylka_settings_up_token_label">Укрпочта</string>
-    <string name="posylka_settings_up_token_hint">Bearer-токен статусного API</string>
-    <string name="posylka_settings_meest_token_label">Meest</string>
-    <string name="posylka_settings_meest_token_hint">Токен Meest OpenAPI v3</string>
-    <string name="posylka_settings_key_saved_badge">Сохранено</string>
-    <string name="posylka_settings_key_toggle_visibility">Показать или скрыть ключ</string>
     <string name="posylka_settings_section_about">О приложении</string>
     <string name="posylka_settings_about_version">Посылка v%1$s</string>
     <string name="posylka_settings_about_tagline">Спокойный приватный трекер посылок по Украине без рекламы и аналитики.</string>

@@ -296,24 +296,6 @@ class PosylkaViewModel(
         }
     }
 
-    fun setNovaPoshtaKey(apiKey: String) {
-        viewModelScope.launch {
-            settingsRepository.setNovaPoshtaApiKey(apiKey)
-        }
-    }
-
-    fun setUkrposhtaToken(token: String) {
-        viewModelScope.launch {
-            settingsRepository.setUkrposhtaToken(token)
-        }
-    }
-
-    fun setMeestToken(token: String) {
-        viewModelScope.launch {
-            settingsRepository.setMeestToken(token)
-        }
-    }
-
     fun updateClipboardSuggestion(rawClipboardText: String?) {
         if (rawClipboardText.isNullOrBlank()) {
             _rawClipboardSuggestion.value = null

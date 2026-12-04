@@ -697,8 +697,166 @@ class MeestProvider(
 }
 
 /**
- * Provides 4 realistic Ukrainian demo parcels (Nova Poshta arrived at branch, Nova Poshta in
- * transit Kyiv -> Lviv, Ukrposhta in transit, and Meest delivered) for immediate offline preview.
+ * Cainiao Global tracking provider for AliExpress / Temu / international Chinese shipments
+ * (`GET /global/detail.json?mailNos={trackingNumber}&lang=en-US`).
+ * Works out of the box without any API key.
+ */
+class CainiaoProvider(
+    private val client: OkHttpClient,
+    private val baseUrl: String = DEFAULT_BASE_URL,
+) : CarrierProvider {
+
+    override val carrier: Carrier = Carrier.CHINA_INTL
+
+    override suspend fun track(
+        trackingNumber: String,
+        phone: String,
+        apiToken: String,
+    ): TrackingResult = withContext(Dispatchers.IO) {
+        val normalized = CarrierDetector.normalize(trackingNumber)
+        val url = baseUrl.toHttpUrl()
+            .newBuilder()
+            .addQueryParameter("mailNos", normalized)
+            .addQueryParameter("lang", "en-US")
+            .build()
+
+        val request = Request.Builder()
+            .url(url)
+            .get()
+            .header("Accept", "application/json")
+            .header("User-Agent", USER_AGENT)
+            .build()
+
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) {
+                throw IOException("Cainiao HTTP ${response.code}")
+            }
+            val raw = response.body?.string().orEmpty()
+            if (raw.isBlank()) {
+                return@withContext TrackingResult(stage = DeliveryStage.UNKNOWN, statusText = "")
+            }
+            parseResponse(raw)
+        }
+    }
+
+    fun parseResponse(json: String): TrackingResult {
+        val root = providerJson.parseToJsonElement(json) as? JsonObject
+            ?: return TrackingResult(stage = DeliveryStage.UNKNOWN, statusText = "")
+        val moduleArray = root["module"] as? JsonArray
+        val doc = moduleArray?.firstOrNull() as? JsonObject
+            ?: return TrackingResult(stage = DeliveryStage.UNKNOWN, statusText = "")
+
+        val rawStatus = doc.str("status")
+        val statusDesc = doc.str("statusDesc")
+        val originCountry = doc.str("originCountry")
+        val destCountry = doc.str("destCountry")
+        val latestTrace = doc["latestTrace"] as? JsonObject
+        val detailArray = doc["detailList"] as? JsonArray
+
+        val rawEvents = detailArray?.mapIndexedNotNull { idx, item ->
+            val obj = item as? JsonObject ?: return@mapIndexedNotNull null
+            val rawTime = obj.str("timeStr")
+            val desc = firstNonBlank(obj.str("desc"), obj.str("standerdDesc"), obj.str("actionCode"))
+            if (desc.isBlank()) return@mapIndexedNotNull null
+            val location = firstNonBlank(obj.str("city"), obj.str("country"), obj.str("location"))
+            val eventStage = mapStatus(
+                status = obj.str("status"),
+                description = desc,
+                hasDetails = true,
+            )
+            RawCainiaoEvent(
+                rawTime = rawTime,
+                order = idx,
+                event = TrackingEvent(
+                    timestampText = formatIsoTimestamp(rawTime),
+                    location = location,
+                    description = desc,
+                    stage = eventStage,
+                ),
+            )
+        }.orEmpty()
+
+        val events = if (rawEvents.isNotEmpty()) {
+            rawEvents
+                .sortedWith(
+                    compareByDescending<RawCainiaoEvent> { sortableTimestampKey(it.rawTime) }
+                        .thenBy { it.order },
+                )
+                .map { it.event }
+        } else {
+            val traceDesc = latestTrace?.let {
+                firstNonBlank(it.str("desc"), it.str("standerdDesc"))
+            }.orEmpty()
+            if (traceDesc.isNotBlank()) {
+                val traceTime = latestTrace?.str("timeStr").orEmpty()
+                listOf(
+                    TrackingEvent(
+                        timestampText = formatIsoTimestamp(traceTime),
+                        location = "",
+                        description = traceDesc,
+                        stage = mapStatus(rawStatus, traceDesc, hasDetails = true),
+                    ),
+                )
+            } else {
+                emptyList()
+            }
+        }
+
+        val hasDetails = detailArray != null && detailArray.isNotEmpty()
+        val stage = mapStatus(
+            status = rawStatus,
+            description = statusDesc,
+            hasDetails = hasDetails,
+        )
+        val latestTraceDesc = latestTrace?.let {
+            firstNonBlank(it.str("desc"), it.str("standerdDesc"))
+        }.orEmpty()
+        val statusText = firstNonBlank(
+            statusDesc,
+            latestTraceDesc,
+            events.firstOrNull()?.description.orEmpty(),
+        )
+
+        return TrackingResult(
+            stage = stage,
+            statusText = statusText,
+            cityFrom = originCountry,
+            cityTo = destCountry,
+            events = events,
+            requiresTokenNote = false,
+        )
+    }
+
+    companion object {
+        const val DEFAULT_BASE_URL = "https://global.cainiao.com/global/detail.json"
+        private const val USER_AGENT = "Posylka/1.1 (+https://rienquunreve.com)"
+
+        fun mapStatus(
+            status: String,
+            description: String = "",
+            hasDetails: Boolean = false,
+        ): DeliveryStage {
+            val code = status.trim().uppercase(Locale.ROOT)
+            val text = description.lowercase(Locale.ROOT)
+            return when {
+                code in setOf("SIGNIN", "DELIVERED") -> DeliveryStage.DELIVERED
+                code in setOf("WAIT_PICKUP", "ARRIVE_DEST") -> DeliveryStage.ARRIVED_BRANCH
+                code == "DELIVERING" -> DeliveryStage.OUT_FOR_DELIVERY
+                code in setOf("ABNORMAL", "FAILED") -> DeliveryStage.PROBLEM
+                code in setOf("WAIT_ACCEPT", "CREATED", "ACCEPT") -> DeliveryStage.CREATED
+                code == "IN_TRANSIT" -> DeliveryStage.IN_TRANSIT
+                hasDetails -> DeliveryStage.IN_TRANSIT
+                code.isNotEmpty() || text.isNotBlank() -> DeliveryStage.CREATED
+                else -> DeliveryStage.UNKNOWN
+            }
+        }
+    }
+}
+
+/**
+ * Provides 5 realistic demo parcels (Nova Poshta arrived at branch, Nova Poshta in transit
+ * Kyiv -> Lviv, Ukrposhta in transit, Meest delivered, and AliExpress / Temu in transit) for
+ * immediate offline preview.
  */
 object DemoCarrierProvider {
     private const val HOUR_MS = 3_600_000L
@@ -871,7 +1029,45 @@ object DemoCarrierProvider {
             createdAtMs = nowMs - 7 * DAY_MS,
         )
 
-        return listOf(npArrived, npInTransit, upInTransit, meestDelivered)
+        val chinaInTransit = Parcel(
+            trackingNumber = "LP00648291047218",
+            carrier = Carrier.CHINA_INTL,
+            title = "USB-C 100W кабель (AliExpress)",
+            stage = DeliveryStage.IN_TRANSIT,
+            statusText = "Прибуло в країну призначення",
+            cityFrom = "China",
+            cityTo = "Ukraine",
+            branchTo = "",
+            scheduledDate = fmtDate(5 * DAY_MS),
+            weightKg = "",
+            costUah = "",
+            codUah = "",
+            events = listOf(
+                TrackingEvent(
+                    timestampText = fmtDateTime(-8 * HOUR_MS),
+                    location = "Ukraine",
+                    description = "Arrived at destination country",
+                    stage = DeliveryStage.IN_TRANSIT,
+                ),
+                TrackingEvent(
+                    timestampText = fmtDateTime(-3 * DAY_MS),
+                    location = "Transit hub",
+                    description = "Left origin country sorting center",
+                    stage = DeliveryStage.IN_TRANSIT,
+                ),
+                TrackingEvent(
+                    timestampText = fmtDateTime(-6 * DAY_MS),
+                    location = "China",
+                    description = "Accepted by carrier",
+                    stage = DeliveryStage.CREATED,
+                ),
+            ),
+            isDemo = true,
+            lastUpdatedMs = nowMs - 45 * 60_000L,
+            createdAtMs = nowMs - 6 * DAY_MS,
+        )
+
+        return listOf(npArrived, npInTransit, upInTransit, meestDelivered, chinaInTransit)
     }
 
     fun trackSample(trackingNumber: String, nowMs: Long = System.currentTimeMillis()): TrackingResult? {
@@ -901,6 +1097,12 @@ private data class RawUkrposhtaItem(
 
 private data class RawMeestEvent(
     val rawDate: String,
+    val event: TrackingEvent,
+)
+
+private data class RawCainiaoEvent(
+    val rawTime: String,
+    val order: Int,
     val event: TrackingEvent,
 )
 

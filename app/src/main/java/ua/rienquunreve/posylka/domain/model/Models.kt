@@ -6,6 +6,7 @@ enum class Carrier(val id: String) {
     NOVA_POSHTA("np"),
     UKRPOSHTA("up"),
     MEEST("meest"),
+    CHINA_INTL("cn"),
     UNKNOWN("unknown");
 
     companion object {

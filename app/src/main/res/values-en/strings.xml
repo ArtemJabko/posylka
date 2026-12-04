@@ -13,12 +13,14 @@
     <string name="carrier_np">Nova Poshta</string>
     <string name="carrier_up">Ukrposhta</string>
     <string name="carrier_meest">Meest</string>
+    <string name="carrier_cn">AliExpress / Temu</string>
     <string name="carrier_unknown">Other carrier</string>
     <string name="carrier_auto">Auto-detect</string>
 
     <string name="carrier_short_np">NP</string>
     <string name="carrier_short_up">UP</string>
     <string name="carrier_short_meest">Meest</string>
+    <string name="carrier_short_cn">Ali</string>
     <string name="carrier_short_unknown">ID</string>
 
     <!-- Delivery stages -->
@@ -87,7 +89,6 @@
     <string name="action_back">Back</string>
 
     <!-- Errors & notes -->
-    <string name="error_token_required">Add a carrier API token in Settings or open the official tracking page.</string>
     <string name="error_unknown_carrier">Could not detect the carrier. Please choose one manually.</string>
     <string name="error_network">Could not refresh status. Check your internet connection.</string>
     <string name="error_tracking_empty">Enter a tracking number</string>
@@ -112,12 +113,6 @@
     <string name="settings_sync_interval_title">Background refresh interval</string>
     <string name="settings_sync_interval_minutes">%1$d min</string>
     <string name="settings_sync_interval_hours">%1$d hr</string>
-
-    <string name="settings_tokens_section">Carrier API keys</string>
-    <string name="settings_tokens_hint">Nova Poshta works without a key. Ukrposhta and Meest tokens stay strictly local on your device.</string>
-    <string name="settings_token_np">Nova Poshta API key (optional)</string>
-    <string name="settings_token_up">Ukrposhta Bearer token</string>
-    <string name="settings_token_meest">Meest OpenAPI token</string>
 
     <string name="settings_demo_section">Demo data</string>
     <string name="settings_about_section">About</string>
@@ -169,6 +164,7 @@
     <string name="posylka_carrier_nova_poshta">Nova Poshta</string>
     <string name="posylka_carrier_ukrposhta">Ukrposhta</string>
     <string name="posylka_carrier_meest">Meest</string>
+    <string name="posylka_carrier_china_intl">AliExpress / Temu</string>
     <string name="posylka_carrier_unknown">Carrier</string>
     <string name="posylka_badge_demo">Demo</string>
     <string name="posylka_badge_archived">Archived</string>
@@ -188,7 +184,7 @@
     <string name="posylka_clipboard_add">Add</string>
     <string name="posylka_clipboard_dismiss">Dismiss suggestion</string>
     <string name="posylka_status_pending">Waiting for status update…</string>
-    <string name="posylka_error_token_required">Add an API token in Settings or open the carrier website</string>
+    <string name="posylka_error_token_required">Detailed status is available on the carrier\'s official website</string>
     <string name="posylka_error_unknown_carrier">Carrier could not be auto-detected</string>
     <string name="posylka_stage_created">Created</string>
     <string name="posylka_stage_transit">In transit</string>
@@ -243,11 +239,12 @@
     <string name="posylka_detail_progress_transit">In transit</string>
     <string name="posylka_detail_progress_branch">At branch</string>
     <string name="posylka_detail_progress_delivered">Delivered</string>
-    <string name="posylka_detail_token_note_title">API token required</string>
-    <string name="posylka_detail_token_note_body">Add a personal %1$s API token in Settings for automatic updates, or open the official tracking page below.</string>
+    <string name="posylka_detail_official_web_note">Detailed status is available on the carrier\'s official website</string>
     <string name="posylka_detail_unknown_carrier_note">Tracking format was not recognized. You can still check it on the carrier website.</string>
     <string name="posylka_detail_error_title">Refresh failed</string>
     <string name="posylka_detail_retry">Retry</string>
+    <string name="posylka_detail_track_ukrposhta">Track on Ukrposhta website</string>
+    <string name="posylka_detail_track_meest">Track on Meest website</string>
     <string name="posylka_detail_open_official_web">Open on carrier website</string>
     <string name="posylka_detail_route_title">Route &amp; delivery</string>
     <string name="posylka_detail_route_from">From</string>
@@ -288,16 +285,6 @@
     <string name="posylka_settings_interval_1h">1 hr</string>
     <string name="posylka_settings_interval_2h">2 hr</string>
     <string name="posylka_settings_interval_4h">4 hr</string>
-    <string name="posylka_settings_section_api_keys">Carrier API keys</string>
-    <string name="posylka_settings_api_keys_info">Nova Poshta works without a key. Personal Ukrposhta and Meest tokens are optional and stay strictly local on your device.</string>
-    <string name="posylka_settings_np_key_label">Nova Poshta (optional)</string>
-    <string name="posylka_settings_np_key_hint">Personal API key from dashboard</string>
-    <string name="posylka_settings_up_token_label">Ukrposhta</string>
-    <string name="posylka_settings_up_token_hint">Status Tracking API Bearer token</string>
-    <string name="posylka_settings_meest_token_label">Meest</string>
-    <string name="posylka_settings_meest_token_hint">Meest OpenAPI v3 token</string>
-    <string name="posylka_settings_key_saved_badge">Saved</string>
-    <string name="posylka_settings_key_toggle_visibility">Show or hide key</string>
     <string name="posylka_settings_section_about">About</string>
     <string name="posylka_settings_about_version">Posylka v%1$s</string>
     <string name="posylka_settings_about_tagline">Calm, private parcel tracker for Ukraine with zero ads or analytics.</string>
